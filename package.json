@@ -12,7 +12,7 @@
     "./proxy": "./src/proxy.js"
   },
   "bin": {
-    "apex-x402": "./bin/apex-x402.js"
+    "apex-x402": "bin/apex-x402.js"
   },
   "files": [
     "bin/",
@@ -43,7 +43,7 @@
   "homepage": "https://apexfaucet.xyz/arcade/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/apexfaucet-hub/apex-x402.git"
+    "url": "git+https://github.com/apexfaucet-hub/apex-x402.git"
   },
   "bugs": {
     "url": "https://github.com/apexfaucet-hub/apex-x402/issues"
