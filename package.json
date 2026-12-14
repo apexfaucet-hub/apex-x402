@@ -1,6 +1,6 @@
 {
   "name": "apex-x402",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open-source x402 SDK, Browser EIP-3009 Wallet Client, CLI & OpenAI-compatible drop-in proxy ($0.001/call LLMs, web search, Flux images, token rug gates, and 50,707 Bazaar APIs via APEX Omega Gateway).",
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,7 @@
   "files": [
     "bin/",
     "src/",
+    "examples/",
     "README.md",
     "LICENSE"
   ],

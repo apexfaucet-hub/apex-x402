@@ -85,7 +85,19 @@ await apex.buyArcadePassWithWallet();   // 1 gasless $0.10 signature -> 120 inst
 const res = await apex.chat([{ role: 'user', content: 'Roll a cyberpunk boss encounter!' }]);
 ```
 
-### 4. CLI Cheat Sheet
+### 4. Launch an Open-Source Telegram x402 Bot
+
+Run your own Telegram AI + Rug Check + Arcade Mini App bot powered by `apex-x402`:
+
+```bash
+TELEGRAM_BOT_TOKEN=your_bot_token \
+APEX_API_KEY=apx_your_key \
+node node_modules/apex-x402/examples/telegram-bot.js
+```
+
+Supports `/ai`, `/img`, `/search`, `/rug`, `/tape`, `/radar`, and `/arcade` (Telegram Mini App launcher). Or message our hosted live bot anytime: **[t.me/ArcTrapBot](https://t.me/ArcTrapBot)**.
+
+### 5. CLI Cheat Sheet
 
 ```bash
 npx apex-x402 chat "Summarize Base L2 fees in 2 bullets"

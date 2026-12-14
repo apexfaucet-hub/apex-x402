@@ -15,6 +15,8 @@ import {
   signEip3009Authorization,
   startOpenAIProxy,
 } from '../src/index.js';
+import { ApexBrowserX402 } from '../src/browser.js';
+import { createTelegramBotHandler } from '../examples/telegram-bot.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Well-known public Foundry/Hardhat test account #0 (never holds real funds)
@@ -201,4 +203,55 @@ test('CLI --help and mcp-config run cleanly', () => {
   assert.ok(help.includes('apex-x402 proxy'));
   const mcp = JSON.parse(execFileSync(process.execPath, [binPath, 'mcp-config'], { encoding: 'utf8' }));
   assert.equal(mcp.mcpServers['apex-x402'].url, 'https://apexfaucet.xyz/api/mcp');
+});
+
+test('ApexBrowserX402 syncs pass keys with canonical apex-pass-key storage', () => {
+  const store = new Map([['apex-pass-key', 'apx_site_canonical_1234']]);
+  const prevStorage = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem: (k) => store.get(k) ?? null,
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+  try {
+    const browser = new ApexBrowserX402();
+    assert.equal(browser.passKey, 'apx_site_canonical_1234');
+    browser.setPassKey('apx_new_arcade_9999');
+    assert.equal(store.get('apex-pass-key'), 'apx_new_arcade_9999');
+    assert.equal(store.get('apex_x402_pass_key_v1'), 'apx_new_arcade_9999');
+    browser.setPassKey(null);
+    assert.equal(store.has('apex-pass-key'), false);
+    assert.equal(store.has('apex_x402_pass_key_v1'), false);
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+});
+
+test('examples/telegram-bot handler routes /ai, /search, /rug, and /arcade', async () => {
+  const sent = [];
+  const stubClient = {
+    chat: async (q) => ({ ok: true, costUsd: 0.001, data: { choices: [{ message: { content: `Answer: ${q}` } }] } }),
+    search: async (q) => ({ ok: true, data: { results: [{ title: `Hit for ${q}`, url: 'https://apexfaucet.xyz' }] } }),
+    rugGate: async () => ({ ok: true, data: { result: { verdict: 'GO', chain: 'base', riskScore: 8, liquidityUsd: 420000 } } }),
+    image: async () => ({ ok: true, data: { image_base64: Buffer.from('fakeimg').toString('base64') } }),
+  };
+  const { handleUpdate } = createTelegramBotHandler(stubClient, {
+    tg: async (method, body) => {
+      sent.push({ method, body });
+      return { ok: true };
+    },
+  });
+
+  await handleUpdate({ message: { chat: { id: 1, type: 'private' }, message_id: 10, text: '/ai hi' } });
+  await handleUpdate({ message: { chat: { id: 1, type: 'private' }, message_id: 11, text: '/search x402' } });
+  await handleUpdate({ message: { chat: { id: 1, type: 'private' }, message_id: 12, text: '/rug 0x940181a94A35A4569E4529A3CDfB74e38FD98631 base' } });
+  await handleUpdate({ message: { chat: { id: 1, type: 'private' }, message_id: 13, text: '/arcade' } });
+  await handleUpdate({ message: { chat: { id: -1001, type: 'supergroup' }, message_id: 14, text: '/arcade' } });
+
+  assert.equal(sent.length, 5);
+  assert.ok(sent[0].body.text.includes('Answer: hi'));
+  assert.ok(sent[1].body.text.includes('Hit for x402'));
+  assert.ok(sent[2].body.text.includes('GO'));
+  assert.equal(sent[3].body.reply_markup.inline_keyboard[0][0].web_app.url, 'https://apexfaucet.xyz/arcade/');
+  assert.equal(sent[4].body.reply_markup.inline_keyboard[0][0].url, 'https://apexfaucet.xyz/arcade/');
 });

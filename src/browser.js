@@ -13,6 +13,7 @@ const BASE_CHAIN_ID_DEC = 8453;
 const BASE_CHAIN_ID_HEX = '0x2105';
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const STORAGE_KEY = 'apex_x402_pass_key_v1';
+const CANONICAL_STORAGE_KEY = 'apex-pass-key';
 
 const WALLET_ONLY_PATHS = new Set([
   '/api/x402/api-pass-starter',
@@ -79,7 +80,7 @@ export class ApexBrowserX402 {
 
   _loadStoredKey() {
     try {
-      return localStorage.getItem(STORAGE_KEY) || null;
+      return localStorage.getItem(CANONICAL_STORAGE_KEY) || localStorage.getItem(STORAGE_KEY) || null;
     } catch {
       return null;
     }
@@ -87,8 +88,13 @@ export class ApexBrowserX402 {
 
   _saveStoredKey(key) {
     try {
-      if (key) localStorage.setItem(STORAGE_KEY, key);
-      else localStorage.removeItem(STORAGE_KEY);
+      if (key) {
+        localStorage.setItem(CANONICAL_STORAGE_KEY, key);
+        localStorage.setItem(STORAGE_KEY, key);
+      } else {
+        localStorage.removeItem(CANONICAL_STORAGE_KEY);
+        localStorage.removeItem(STORAGE_KEY);
+      }
     } catch {}
   }
 
