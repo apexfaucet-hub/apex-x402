@@ -1,5 +1,8 @@
 # apex-x402
 
+[![Listed on PayAPI Market](https://payapi.market/badge/omega-universal-cross-chain-card-to-x402-gateway.svg)](https://payapi.market/api/omega-universal-cross-chain-card-to-x402-gateway)
+[![APEX on x402-list](https://x402-list.com/badge/apex-on-x1.svg)](https://x402-list.com/services/apex-on-x1?utm_source=badge&utm_medium=readme)
+
 **Open-source x402 SDK, Browser EIP-3009 Wallet Engine, CLI & `$0.001` OpenAI-Compatible Drop-In Proxy.**
 
 Use 495+ sub-cent APEX APIs (`gpt-oss-120b` LLM chat at `$0.001`, live web search at `$0.001`, FLUX images at `$0.005`, pre-trade token rug gates, Solana arb radar, Polymarket odds) **and 50,707 external Coinbase Bazaar x402 APIs via APEX Omega Gateway** — paid either gaslessly with Base USDC (`EIP-3009` `PAYMENT-SIGNATURE`) or with a prepaid `apx_...` API Pass (from `$0.10` USDC or `$1` Card Pass).
