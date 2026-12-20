@@ -9,7 +9,7 @@ Use 495+ sub-cent APEX APIs (`gpt-oss-120b` LLM chat at `$0.001`, live web searc
 
 - **Live Owned App & Game built with this SDK:** [https://apexfaucet.xyz/arcade/](https://apexfaucet.xyz/arcade/)
 - **Open-Source Frontend App Template:** [apexfaucet-hub/apex-arcade-x402](https://github.com/apexfaucet-hub/apex-arcade-x402)
-- **Hosted MCP Server (467 tools):** `https://apexfaucet.xyz/api/mcp`
+- **Hosted MCP Server (484 tools):** `https://apexfaucet.xyz/api/mcp`
 
 ---
 
