@@ -1,5 +1,7 @@
 # apex-x402
 
+**Official site:** [APEX Faucet](https://apexfaucet.xyz/) — free APEX and USDC every 8 hours on X1, Arc and Solana (no signup), plus sub-cent x402 APIs for AI agents.
+
 [![Listed on PayAPI Market](https://payapi.market/badge/omega-universal-cross-chain-card-to-x402-gateway.svg)](https://payapi.market/api/omega-universal-cross-chain-card-to-x402-gateway)
 [![APEX on x402-list](https://x402-list.com/badge/apex-on-x1.svg)](https://x402-list.com/services/apex-on-x1?utm_source=badge&utm_medium=readme)
 
