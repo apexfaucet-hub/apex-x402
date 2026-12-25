@@ -18,6 +18,12 @@ Use 495+ sub-cent APEX APIs (`gpt-oss-120b` LLM chat at `$0.001`, live web searc
 
 > **New:** Zero-dependency stranded-wallet CLI & Agent Skill — **[apex-gas-rescue](https://github.com/apexfaucet-hub/apex-gas-rescue)** (`curl -sO https://apexfaucet.xyz/x402-kits/gas-rescue.mjs && node gas-rescue.mjs 0xYOUR_WALLET`) · 54+-chain Teleport **`2.5% + $0.02`** (`1.5% + $0.012` w/ rebate or credit!) · `$0.15` 8-chain Gas Drop · `$0.05` `send-gas` · **`$0.25` APEX Burn-Pass (-20%)** at [apexfaucet.xyz/pass/#apexBox](https://apexfaucet.xyz/pass/#apexBox).
 
+> **2026-12-25 Upgrade — 9-Rail Universal Settlement & Live Bazaar Leaderboard:**
+> - **Polygon (`eip155:137`) & Arbitrum One (`eip155:42161`) USDC** now settle natively at 0% fee via PayAI alongside Base, Solana, Arc, BNB (`USD1`/`U`), Robinhood (`USDG`), X1 (`XNT`), and zero-crypto **Stripe Card API Passes** ([apexfaucet.xyz/pass/](https://apexfaucet.xyz/pass/)).
+> - **Market-Leader Pricing:** `/api/x402/token-verdict`, `/api/x402/base-token-verdict`, `/api/x402/base-verdict`, and `/api/x402/token-rug-gate` are now **`$0.005`** (failed calls never charged).
+> - **67/67 MCP Flagships + EU Compliance MCP:** Connect to `https://apexfaucet.xyz/api/mcp/compliance` (`xyz.apexfaucet/compliance`) for DSGVO Abmahnung-Shield (`$0.05`), GDPR Cookie Witness (`$0.12`), § 11 PAngV 30-Day Price Witness (`$0.15`), and Inbox Deliverability X-Ray (`$0.15`).
+> - **Live 25-Category x402 Ecosystem Leaderboard:** [apexfaucet.xyz/x402-leaderboard/](https://apexfaucet.xyz/x402-leaderboard/) (`/api/x402/leaderboard`).
+
 ## 30-Second Quickstart
 
 ### 1. Start the `$0.001` OpenAI-Compatible Drop-In Proxy
